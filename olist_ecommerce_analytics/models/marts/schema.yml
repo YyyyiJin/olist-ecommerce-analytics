@@ -1,0 +1,32 @@
+
+# Define automated data quality tests for analytical models.
+# Validate primary keys and relationships between facts and dimensions.
+
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Order-level fact table for sales and delivery analytics."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Customer reference for each order."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+  - name: dim_customers
+    description: "Customer dimension containing customer attributes."
+    columns:
+      - name: customer_id
+        description: "Customer record identifier."
+        data_tests:
+          - unique
+          - not_null

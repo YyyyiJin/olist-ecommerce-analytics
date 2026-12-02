@@ -1,0 +1,10 @@
+olist_ecommerce_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: ECOMMERCE_DB
+      schema: ANALYTICS
+      threads: 8

@@ -1,0 +1,27 @@
+# Define the project metadata and connection profile.
+name: olist_ecommerce_analytics
+version: '1.0.0'
+config-version: 2
+profile: olist_ecommerce_analytics
+
+# Specify the directory paths for dbt resources.
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Configure default materializations for each modeling layer.
+models:
+  olist_ecommerce_analytics:
+    +materialized: view
+
+    staging:
+      +materialized: view
+
+    intermediate:
+      +materialized: view
+
+    marts:
+      +materialized: table

@@ -1,0 +1,34 @@
+# Register and document the eight raw Olist e-commerce source tables.
+
+version: 2
+
+sources:
+  - name: olist
+    database: ECOMMERCE_DB
+    schema: RAW
+    description: "Raw Brazilian e-commerce data from the Olist dataset."
+
+    tables:
+      - name: orders
+        description: "Order records, statuses, and fulfillment timestamps."
+
+      - name: customers
+        description: "Customer identifiers and geographic information."
+
+      - name: order_items
+        description: "Order line items, product prices, and freight costs."
+
+      - name: order_payments
+        description: "Payment methods, installments, and transaction amounts."
+
+      - name: order_reviews
+        description: "Customer review scores, comments, and timestamps."
+
+      - name: products
+        description: "Product categories, dimensions, and attributes."
+
+      - name: sellers
+        description: "Seller identifiers and geographic information."
+
+      - name: category_translation
+        description: "Portuguese-to-English product category translations."
